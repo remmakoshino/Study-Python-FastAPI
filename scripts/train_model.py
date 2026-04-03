@@ -57,6 +57,7 @@ def fetch_historical_data() -> pd.DataFrame:
 
 def create_lag_features(df: pd.DataFrame, lag_days: int = LAG_DAYS) -> pd.DataFrame:
     """過去 N 日間の気温をラグ特徴量として生成する。"""
+    df = df.copy()
     for i in range(1, lag_days + 1):
         df[f"lag_{i}"] = df["temp_mean"].shift(i)
     df = df.dropna().reset_index(drop=True)
